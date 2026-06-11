@@ -1,0 +1,699 @@
+Aqui está o código com o rodapé adicionado exatamente como solicitado:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Calc | Calculadora Animada + Relógio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a0a0f;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Container principal - CENTRALIZADO */
+.container {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Cards com efeito glassmorphism e animação de entrada */
+.card {
+    background: rgba(15, 25, 45, 0.45);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 32px;
+    padding: 28px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 
+                0 0 0 0.5px rgba(255, 255, 255, 0.1) inset;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    background: rgba(15, 25, 45, 0.55);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 30px 55px rgba(0, 0, 0, 0.4);
+}
+
+/* RELÓGIO */
+.clock {
+    width: 380px;
+    text-align: center;
+}
+
+.time {
+    background: rgba(0, 0, 0, 0.75);
+    color: #00ffaa;
+    font-size: 4rem;
+    padding: 30px 20px;
+    border-radius: 24px;
+    font-family: 'Courier New', 'Fira Code', monospace;
+    text-shadow: 0 0 15px #00ffaa, 0 0 5px #00ffaa;
+    letter-spacing: 5px;
+    font-weight: 700;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(0, 255, 170, 0.3);
+    transition: all 0.3s ease;
+    animation: pulseGlow 2s ease-in-out infinite;
+    width: 100%;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 10px #00ffaa, 0 0 5px #00ffaa; border-color: rgba(0, 255, 170, 0.3); }
+    50% { text-shadow: 0 0 20px #00ffaa, 0 0 10px #00ffaa; border-color: rgba(0, 255, 170, 0.7); }
+}
+
+/* CALCULADORA COM ANIMAÇÕES */
+.calculator {
+    width: 420px;
+    animation: floatCalculator 3s ease-in-out infinite;
+}
+
+@keyframes floatCalculator {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.display {
+    width: 100%;
+    height: 100px;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    text-align: right;
+    padding: 20px;
+    font-size: 2.4rem;
+    background: rgba(0, 0, 0, 0.85);
+    color: #00ffaa;
+    font-family: 'Courier New', 'Fira Code', monospace;
+    text-shadow: 0 0 8px #00ffaa;
+    font-weight: 600;
+    letter-spacing: 2px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 170, 0.3);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    animation: displayPulse 2s ease-in-out infinite;
+}
+
+@keyframes displayPulse {
+    0%, 100% {
+        border-color: rgba(0, 255, 170, 0.3);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        border-color: rgba(0, 255, 170, 0.7);
+        box-shadow: 0 8px 30px rgba(0, 255, 170, 0.2);
+    }
+}
+
+.display:focus {
+    border-color: #00ffaa;
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.3);
+    animation: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 75px;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.35rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    animation: buttonEntrance 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
+
+/* Animações individuais para cada botão */
+.buttons button:nth-child(1) { animation-delay: 0.05s; }
+.buttons button:nth-child(2) { animation-delay: 0.08s; }
+.buttons button:nth-child(3) { animation-delay: 0.11s; }
+.buttons button:nth-child(4) { animation-delay: 0.14s; }
+.buttons button:nth-child(5) { animation-delay: 0.17s; }
+.buttons button:nth-child(6) { animation-delay: 0.20s; }
+.buttons button:nth-child(7) { animation-delay: 0.23s; }
+.buttons button:nth-child(8) { animation-delay: 0.26s; }
+.buttons button:nth-child(9) { animation-delay: 0.29s; }
+.buttons button:nth-child(10) { animation-delay: 0.32s; }
+.buttons button:nth-child(11) { animation-delay: 0.35s; }
+.buttons button:nth-child(12) { animation-delay: 0.38s; }
+.buttons button:nth-child(13) { animation-delay: 0.41s; }
+.buttons button:nth-child(14) { animation-delay: 0.44s; }
+.buttons button:nth-child(15) { animation-delay: 0.47s; }
+.buttons button:nth-child(16) { animation-delay: 0.50s; }
+
+@keyframes buttonEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-180deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    filter: brightness(1.15);
+}
+
+button:active {
+    transform: translateY(2px) scale(0.95);
+}
+
+.num {
+    background: rgba(30, 40, 60, 0.9);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.num:hover {
+    background: rgba(50, 65, 90, 0.9);
+    border-color: rgba(0, 255, 170, 0.6);
+    animation: buttonGlow 0.3s ease forwards;
+}
+
+@keyframes buttonGlow {
+    to {
+        box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+    }
+}
+
+.op {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    position: relative;
+    background-size: 200% 200%;
+    transition: all 0.3s ease;
+}
+
+.op:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    background-size: 200% 200%;
+    animation: gradientShift 0.5s ease;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.equal {
+    background: linear-gradient(135deg, #00c853, #00e676);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 200, 83, 0.4);
+    position: relative;
+    overflow: hidden;
+    animation: equalPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes equalPulse {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(0, 200, 83, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(0, 200, 83, 0.8);
+        transform: scale(1.02);
+    }
+}
+
+.equal:hover {
+    background: linear-gradient(135deg, #00e676, #00c853);
+    animation: none;
+    transform: scale(1.08);
+}
+
+.clear {
+    background: linear-gradient(135deg, #ff3d00, #ff6e40);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 61, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.clear:hover {
+    background: linear-gradient(135deg, #ff6e40, #ff3d00);
+    box-shadow: 0 6px 20px rgba(255, 61, 0, 0.6);
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+/* Efeito de onda nos botões */
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    pointer-events: none;
+}
+
+button:active::after {
+    width: 150%;
+    height: 150%;
+}
+
+/* Animações dos botões ao clicar */
+@keyframes buttonPop {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Efeito de brilho no display ao calcular */
+@keyframes calculateFlash {
+    0% { text-shadow: 0 0 8px #00ffaa; }
+    50% { text-shadow: 0 0 30px #00ffaa, 0 0 15px #00ffaa; }
+    100% { text-shadow: 0 0 8px #00ffaa; }
+}
+
+.calculate-animation {
+    animation: calculateFlash 0.3s ease;
+}
+
+/* Animação de rotação dos operadores ao passar o mouse */
+.op {
+    transition: transform 0.3s ease;
+}
+
+.op:hover {
+    transform: rotate(2deg) scale(1.05);
+}
+
+/* Rodapé */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    color: rgba(0, 255, 170, 0.6);
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px rgba(0, 255, 170, 0.3);
+    border-top: 1px solid rgba(0, 255, 170, 0.2);
+    width: 100%;
+    grid-column: 1 / -1;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .container {
+        gap: 25px;
+        flex-direction: column;
+    }
+    
+    .clock, .calculator {
+        width: 95%;
+        max-width: 420px;
+    }
+    
+    .time {
+        font-size: 3rem;
+        padding: 25px 20px;
+    }
+    
+    button {
+        height: 65px;
+        font-size: 1.2rem;
+    }
+    
+    @keyframes floatCalculator {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+    }
+}
+
+@media (max-width: 480px) {
+    .time {
+        font-size: 2.2rem;
+        padding: 20px;
+        letter-spacing: 3px;
+    }
+    
+    button {
+        height: 55px;
+        font-size: 1rem;
+    }
+    
+    .display {
+        font-size: 1.8rem;
+        height: 80px;
+    }
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #00ffaa, #0072ff);
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Relógio Digital -->
+    <div class="card clock">
+        <div class="time" id="clock">00:00:00</div>
+    </div>
+
+    <!-- Calculadora com Animações -->
+    <div class="card calculator">
+        <input
+            type="text"
+            class="display"
+            id="display"
+            readonly
+            placeholder="0"
+        >
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button class="op" onclick="append('/')">÷</button>
+            <button class="op" onclick="append('*')">×</button>
+            <button class="op" onclick="backspace()">⌫</button>
+
+            <button class="num" onclick="append('7')">7</button>
+            <button class="num" onclick="append('8')">8</button>
+            <button class="num" onclick="append('9')">9</button>
+            <button class="op" onclick="append('-')">−</button>
+
+            <button class="num" onclick="append('4')">4</button>
+            <button class="num" onclick="append('5')">5</button>
+            <button class="num" onclick="append('6')">6</button>
+            <button class="op" onclick="append('+')">+</button>
+
+            <button class="num" onclick="append('1')">1</button>
+            <button class="num" onclick="append('2')">2</button>
+            <button class="num" onclick="append('3')">3</button>
+            <button class="op" onclick="append('%')">%</button>
+
+            <button class="num" onclick="append('0')">0</button>
+            <button class="num" onclick="append('00')">00</button>
+            <button class="equal" onclick="calculate()">=</button>
+            <button class="num" onclick="append('.')">.</button>
+            
+            <!-- Rodapé dentro dos botões ocupando toda a largura -->
+            <div class="footer">Taí IA</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ==================== RELÓGIO DIGITAL ====================
+function updateClock(){
+    const now = new Date();
+    
+    const time = now.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    });
+    
+    document.getElementById('clock').textContent = time;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// ==================== CALCULADORA COM ANIMAÇÕES ====================
+const display = document.getElementById('display');
+
+function append(value) {
+    const lastChar = display.value.slice(-1);
+    const operators = ['+', '-', '*', '/', '%'];
+    
+    if (operators.includes(lastChar) && operators.includes(value)) {
+        display.value = display.value.slice(0, -1) + value;
+    } else {
+        display.value += value;
+    }
+    
+    // Animação do display
+    display.style.transform = 'scale(1.02)';
+    setTimeout(() => { display.style.transform = 'scale(1)'; }, 150);
+}
+
+function clearDisplay() {
+    display.value = '';
+    
+    // Animação de limpar
+    display.style.transform = 'scale(0.98)';
+    display.style.opacity = '0.8';
+    setTimeout(() => { 
+        display.style.transform = 'scale(1)';
+        display.style.opacity = '1';
+    }, 150);
+}
+
+function backspace() {
+    const oldValue = display.value;
+    display.value = display.value.slice(0, -1);
+    
+    // Animação do backspace
+    if (oldValue !== display.value) {
+        display.style.transform = 'translateX(-5px)';
+        setTimeout(() => { display.style.transform = 'translateX(0)'; }, 100);
+    }
+}
+
+function calculate() {
+    if (display.value === '') {
+        display.value = '0';
+        return;
+    }
+    
+    try {
+        let expression = display.value;
+        
+        expression = expression.replace(/×/g, '*');
+        expression = expression.replace(/÷/g, '/');
+        expression = expression.replace(/−/g, '-');
+        
+        let result = eval(expression);
+        
+        if (typeof result === 'number') {
+            result = parseFloat(result.toFixed(10));
+            
+            if (result.toString().includes('.')) {
+                result = result.toString().replace(/\.?0+$/, '');
+            }
+        }
+        
+        display.value = result;
+        
+        // Animação de sucesso
+        display.classList.add('calculate-animation');
+        display.style.textShadow = '0 0 30px #00ffaa';
+        setTimeout(() => {
+            display.classList.remove('calculate-animation');
+            display.style.textShadow = '0 0 8px #00ffaa';
+        }, 300);
+        
+        // Efeito de pulso no botão igual
+        const equalBtn = document.querySelector('.equal');
+        equalBtn.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+            equalBtn.style.transform = 'scale(1)';
+        }, 200);
+        
+    } catch (error) {
+        display.value = 'ERRO';
+        display.style.color = '#ff4444';
+        display.style.textShadow = '0 0 15px #ff4444';
+        display.style.transform = 'shake 0.3s ease';
+        
+        setTimeout(() => {
+            if (display.value === 'ERRO') {
+                clearDisplay();
+                display.style.color = '#00ffaa';
+                display.style.textShadow = '0 0 8px #00ffaa';
+            }
+        }, 1500);
+    }
+}
+
+// ==================== TECLADO COM ANIMAÇÕES ====================
+document.addEventListener('keydown', (e) => {
+    const key = e.key;
+    const allowedKeys = '0123456789+-*/.%';
+    
+    if (allowedKeys.includes(key) || key === 'Enter' || key === 'Backspace' || key === 'Escape' || key === 'Delete') {
+        e.preventDefault();
+    }
+    
+    if (allowedKeys.includes(key)) {
+        append(key);
+        // Animação no botão correspondente
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            if (btn.textContent === key || (key === '/' && btn.textContent === '÷') || 
+                (key === '*' && btn.textContent === '×') || (key === '-' && btn.textContent === '−')) {
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => { btn.style.transform = 'scale(1)'; }, 100);
+            }
+        });
+    }
+    
+    if (key === 'Enter') {
+        calculate();
+    }
+    
+    if (key === 'Backspace') {
+        backspace();
+    }
+    
+    if (key === 'Escape' || key === 'Delete') {
+        clearDisplay();
+    }
+});
+
+// Efeito ripple melhorado nos botões
+document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.style.position = 'absolute';
+        ripple.style.borderRadius = '50%';
+        ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+        ripple.style.width = '0px';
+        ripple.style.height = '0px';
+        ripple.style.transform = 'translate(-50%, -50%)';
+        ripple.style.left = `${e.clientX - rect.left}px`;
+        ripple.style.top = `${e.clientY - rect.top}px`;
+        ripple.style.pointerEvents = 'none';
+        ripple.style.animation = 'rippleEffect 0.6s ease-out';
+        
+        this.style.position = 'relative';
+        this.style.overflow = 'hidden';
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    });
+});
+
+// Adicionar animação de ripple ao CSS
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes rippleEffect {
+        0% {
+            width: 0px;
+            height: 0px;
+            opacity: 0.8;
+        }
+        100% {
+            width: 200px;
+            height: 200px;
+            opacity: 0;
+        }
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+`;
+document.head.appendChild(style);
+
+// Animação de carregamento da calculadora
+window.addEventListener('load', () => {
+    console.log('✨ Calculadora Animada iniciada com sucesso!');
+    
+    // Pequena animação de boas-vindas
+    const calculator = document.querySelector('.calculator');
+    calculator.style.animation = 'none';
+    setTimeout(() => {
+        calculator.style.animation = 'floatCalculator 3s ease-in-out infinite';
+    }, 100);
+});
+</script>
+
+</body>
+</html>
+```
